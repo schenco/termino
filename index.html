@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<meta name="theme-color" content="#C45C2A"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-title" content="Termino"/>
+<title>Termino</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --terra: #C45C2A;
+  --terra-light: #F5D5C3;
+  --terra-dark: #8B3A12;
+  --blue: #2A6DB5;
+  --blue-light: #C8DCF5;
+  --green: #2A8B4A;
+  --green-light: #C3EDD0;
+  --purple: #6B3DAB;
+  --purple-light: #DDD0F5;
+  --yellow: #D4920A;
+  --yellow-light: #FBF0CB;
+  --bg: #FBF7F3;
+  --surface: #FFFFFF;
+  --text: #1C0F08;
+  --text2: #5A3828;
+  --text3: #9A7060;
+  --border: rgba(180,100,50,0.15);
+  --nav-h: 76px;
+  --top-h: 60px;
+  --font: 'Nunito', system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;overflow:hidden;font-family:var(--font);background:var(--bg);color:var(--text);}
+#app{display:flex;flex-direction:column;height:100%;max-width:480px;margin:0 auto;background:var(--bg);}
+
+/* TOP BAR */
+.topbar{height:var(--top-h);background:var(--surface);border-bottom:2px solid var(--terra-light);display:flex;align-items:center;padding:0 16px;gap:10px;flex-shrink:0;}
+.topbar-title{flex:1;font-size:22px;font-weight:900;color:var(--text);letter-spacing:-0.02em;}
+.topbar-title span{color:var(--terra);}
+.icon-btn{width:42px;height:42px;background:var(--terra-light);border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--terra-dark);font-size:20px;transition:transform 0.1s;}
+.icon-btn:active{transform:scale(0.88);}
+.icon-btn.on{background:var(--terra);color:#fff;}
+
+/* CONTENT */
+.content{flex:1;overflow-y:auto;overflow-x:hidden;padding:14px 14px 0;-webkit-overflow-scrolling:touch;}
+.page{display:none;}.page.active{display:block;}
+
+/* SECTION LABEL */
+.slabel{font-size:11px;font-weight:800;color:var(--text3);text-transform:uppercase;letter-spacing:0.1em;margin:6px 2px 10px;}
+
+/* TTS BAR */
+.tts-bar{background:var(--terra);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:9px;font-size:14px;font-weight:700;flex-shrink:0;}
+.tts-bar i{font-size:18px;}
+
+/* APPOINTMENT CARDS */
+.appt-card{background:var(--surface);border-radius:20px;padding:16px;margin-bottom:12px;cursor:pointer;border:2px solid transparent;transition:transform 0.12s;position:relative;overflow:hidden;box-shadow:0 2px 8px rgba(180,100,50,0.10);}
+.appt-card:active{transform:scale(0.97);}
+.appt-card-stripe{position:absolute;left:0;top:0;bottom:0;width:6px;border-radius:20px 0 0 20px;}
+.appt-card-body{padding-left:10px;}
+.appt-inst{font-size:18px;font-weight:900;color:var(--text);margin-bottom:7px;}
+.appt-meta{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text2);margin-top:4px;font-weight:600;}
+.appt-meta i{font-size:16px;}
+.appt-badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;padding:4px 10px;border-radius:20px;margin-bottom:6px;}
+
+/* INST COLORS */
+.c-rav{--ic:#2A6DB5;--il:#C8DCF5;}
+.c-soz{--ic:#2A8B4A;--il:#C3EDD0;}
+.c-mig{--ic:#6B3DAB;--il:#DDD0F5;}
+.c-asyl{--ic:#C45C2A;--il:#F5D5C3;}
+.c-schule{--ic:#D4920A;--il:#FBF0CB;}
+.c-rechts{--ic:#B52A2A;--il:#F5C8C8;}
+.c-arzt{--ic:#0A8B8B;--il:#C3EDED;}
+.c-andere{--ic:#5A5A5A;--il:#E0E0E0;}
+
+/* EMPTY STATE */
+.empty{text-align:center;padding:44px 20px;}
+.empty-icon{font-size:60px;margin-bottom:14px;display:block;}
+.empty p{font-size:15px;color:var(--text3);line-height:1.7;font-weight:600;}
+.empty-cta{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:var(--terra);color:#fff;border:none;border-radius:20px;padding:13px 22px;font-size:16px;font-weight:800;font-family:var(--font);cursor:pointer;}
+.empty-cta i{font-size:20px;}
+
+/* DETAIL */
+.dfield{background:var(--surface);border-radius:16px;padding:14px 16px;margin-bottom:9px;box-shadow:0 1px 4px rgba(180,100,50,0.08);}
+.dfield-label{font-size:11px;font-weight:800;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:5px;display:flex;align-items:center;gap:6px;}
+.dfield-label i{font-size:15px;}
+.dfield-value{font-size:16px;color:var(--text);line-height:1.6;font-weight:600;}
+.prep-box{background:var(--yellow-light);border:2px solid var(--yellow);border-radius:16px;padding:14px 16px;margin-bottom:9px;}
+.prep-label{font-size:11px;font-weight:800;color:var(--yellow);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;}
+.prep-value{font-size:15px;color:#4A2E00;line-height:1.65;font-weight:600;}
+.action-row{display:flex;gap:9px;margin:4px 0 16px;}
+.act-btn{flex:1;padding:13px 10px;border:2px solid var(--border);border-radius:14px;background:var(--surface);cursor:pointer;font-size:14px;font-family:var(--font);font-weight:800;display:flex;align-items:center;justify-content:center;gap:7px;color:var(--text2);}
+.act-btn i{font-size:18px;}
+.act-btn.danger{color:#B52A2A;border-color:rgba(181,42,42,0.25);}
+.act-btn:active{transform:scale(0.95);}
+
+/* FORM */
+.fcard{background:var(--surface);border-radius:18px;padding:15px 16px;margin-bottom:11px;box-shadow:0 2px 8px rgba(180,100,50,0.08);}
+.fcard.prep-fcard{background:var(--yellow-light);border:2px solid var(--yellow);}
+.flabel{font-size:13px;font-weight:800;color:var(--text2);margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+.flabel i{font-size:18px;color:var(--terra);}
+.flabel.prep-fl i{color:var(--yellow);}
+.flabel.prep-fl{color:#8A5A00;}
+input[type=text],input[type=date],input[type=time],textarea,select{width:100%;padding:11px 13px;font-size:16px;font-family:var(--font);font-weight:600;color:var(--text);background:var(--bg);border:2px solid var(--border);border-radius:12px;outline:none;-webkit-appearance:none;appearance:none;}
+input:focus,textarea:focus,select:focus{border-color:var(--terra);box-shadow:0 0 0 3px rgba(196,92,42,0.15);}
+textarea{resize:vertical;min-height:80px;line-height:1.6;}
+input[type=file]{background:transparent;border:none;padding:4px 0;font-size:13px;color:var(--text2);}
+.docs-note{font-size:11px;color:var(--text3);margin-top:6px;font-weight:600;}
+.save-btn{width:100%;padding:16px;background:var(--terra);color:#fff;border:none;border-radius:22px;font-size:18px;font-family:var(--font);font-weight:900;cursor:pointer;box-shadow:0 4px 16px rgba(196,92,42,0.35);letter-spacing:0.01em;}
+.save-btn:active{transform:scale(0.97);}
+
+/* INSTITUTIONS */
+.inst-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+.inst-tile{background:var(--surface);border-radius:18px;padding:16px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;box-shadow:0 2px 8px rgba(180,100,50,0.08);border:2px solid transparent;transition:transform 0.12s;}
+.inst-tile:active{transform:scale(0.95);}
+.inst-tile-icon{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:28px;}
+.inst-tile-name{font-size:14px;font-weight:900;color:var(--text);}
+.inst-tile-short{font-size:11px;color:var(--text3);font-weight:600;line-height:1.4;}
+
+.inst-detail-header{border-radius:20px;padding:20px;margin-bottom:12px;display:flex;align-items:center;gap:16px;}
+.inst-detail-bigicon{width:64px;height:64px;border-radius:18px;background:rgba(255,255,255,0.3);display:flex;align-items:center;justify-content:center;font-size:34px;flex-shrink:0;}
+.inst-detail-name{font-size:24px;font-weight:900;color:#fff;letter-spacing:-0.02em;}
+.inst-detail-short{font-size:13px;color:rgba(255,255,255,0.85);margin-top:3px;font-weight:600;}
+.inst-body{background:var(--surface);border-radius:18px;padding:18px;margin-bottom:10px;box-shadow:0 2px 8px rgba(180,100,50,0.08);}
+.inst-desc{font-size:15px;color:var(--text2);line-height:1.7;font-weight:600;margin-bottom:16px;}
+.inst-section{font-size:11px;font-weight:800;color:var(--terra);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px;}
+.inst-step{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px;}
+.inst-step-num{width:30px;height:30px;border-radius:50%;background:var(--terra);color:#fff;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 6px rgba(196,92,42,0.3);}
+.inst-step-text{font-size:14px;color:var(--text2);line-height:1.65;padding-top:5px;font-weight:600;}
+.bring-row{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);}
+.bring-row:last-child{border-bottom:none;}
+.bring-row i{font-size:20px;flex-shrink:0;}
+.bring-row span{font-size:14px;color:var(--text2);font-weight:600;}
+
+/* SETTINGS */
+.srow{background:var(--surface);border-radius:16px;padding:14px 16px;margin-bottom:9px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 1px 4px rgba(180,100,50,0.08);}
+.srow-left{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:700;color:var(--text);}
+.srow-icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.toggle{width:52px;height:30px;background:#D0C0B8;border:none;border-radius:15px;cursor:pointer;position:relative;transition:background 0.2s;flex-shrink:0;}
+.toggle.on{background:var(--terra);}
+.toggle::after{content:'';width:24px;height:24px;background:#fff;border-radius:50%;position:absolute;top:3px;left:3px;transition:left 0.2s;box-shadow:0 1px 4px rgba(0,0,0,0.2);}
+.toggle.on::after{left:25px;}
+.fs-row{display:flex;align-items:center;gap:10px;}
+.fs-btn{width:40px;height:40px;background:var(--terra-light);border:none;border-radius:50%;cursor:pointer;font-size:16px;font-weight:900;font-family:var(--font);color:var(--terra-dark);display:flex;align-items:center;justify-content:center;}
+.fs-btn:active{transform:scale(0.88);}
+.fs-val{font-size:14px;font-weight:800;color:var(--text2);min-width:44px;text-align:center;}
+
+/* LANG GRID */
+.lang-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;}
+.lang-btn{padding:12px 13px;border:2px solid var(--border);border-radius:14px;background:var(--surface);cursor:pointer;font-size:13px;font-family:var(--font);font-weight:700;text-align:left;color:var(--text);display:flex;align-items:center;gap:9px;transition:transform 0.1s;}
+.lang-btn:active{transform:scale(0.95);}
+.lang-btn.active{border-color:var(--terra);background:var(--terra-light);color:var(--terra-dark);}
+.lang-btn .flag{font-size:22px;flex-shrink:0;}
+.danger-btn{width:100%;padding:14px;background:transparent;border:2px solid rgba(181,42,42,0.3);border-radius:16px;color:#B52A2A;font-size:16px;font-family:var(--font);font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;}
+.danger-btn i{font-size:20px;}
+.danger-btn:active{background:#FEF0F0;}
+
+/* BOTTOM NAV */
+.bottom-nav{height:var(--nav-h);background:var(--surface);border-top:2px solid var(--terra-light);display:flex;flex-shrink:0;padding-bottom:env(safe-area-inset-bottom,0px);}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;padding:6px 0;background:none;border:none;font-family:var(--font);font-size:11px;font-weight:800;color:var(--text3);transition:color 0.15s;-webkit-user-select:none;user-select:none;position:relative;}
+.nav-item i{font-size:28px;transition:transform 0.15s;}
+.nav-item.active{color:var(--terra);}
+.nav-item.active i{transform:scale(1.15);}
+.nav-item.active::after{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:32px;height:3px;background:var(--terra);border-radius:0 0 6px 6px;}
+
+/* BACK BTN */
+.back-btn{display:flex;align-items:center;gap:7px;background:var(--terra-light);border:none;border-radius:20px;padding:8px 16px 8px 10px;font-size:15px;font-weight:800;color:var(--terra-dark);cursor:pointer;font-family:var(--font);margin-bottom:14px;}
+.back-btn i{font-size:20px;}
+.back-btn:active{transform:scale(0.95);}
+
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-thumb{background:var(--terra-light);border-radius:2px;}
+
+/* HIGH CONTRAST: override all inline colors set by JS */
+body.hc .appt-card { border-left-color: #000000 !important; }
+body.hc .appt-badge { background: #000000 !important; color: #FFFFFF !important; border-color: #000000 !important; }
+body.hc .appt-meta { color: #000000 !important; }
+body.hc .appt-meta i { color: #000000 !important; }
+body.hc .appt-inst { color: #000000 !important; }
+body.hc .dfield-label { color: #000000 !important; }
+body.hc .dfield-value { color: #000000 !important; }
+body.hc [style*="background:linear-gradient"] { background: #000000 !important; }
+body.hc [style*="background:linear-gradient"] * { color: #FFFFFF !important; }
+body.hc .inst-tile { border-color: #000000 !important; }
+body.hc .inst-tile-icon { background: #000000 !important; color: #FFFFFF !important; font-size: 32px !important; }
+body.hc .inst-tile-name { color: #000000 !important; }
+body.hc .inst-tile-short { color: #333333 !important; }
+body.hc .inst-detail-header { background: #000000 !important; }
+body.hc .inst-detail-header * { color: #FFFFFF !important; }
+body.hc .inst-step-num { background: #000000 !important; color: #FFFFFF !important; box-shadow: none !important; }
+body.hc .inst-step-text { color: #000000 !important; }
+body.hc .inst-section { color: #000000 !important; }
+body.hc .inst-desc { color: #000000 !important; }
+body.hc .bring-row i { color: #000000 !important; }
+body.hc .bring-row span { color: #000000 !important; }
+body.hc .save-btn { background: #000000 !important; box-shadow: none !important; }
+body.hc .empty-cta { background: #000000 !important; }
+body.hc .nav-item.active { color: #000000 !important; }
+body.hc .nav-item.active::after { background: #000000 !important; }
+body.hc .bottom-nav { border-top-color: #000000 !important; }
+body.hc .topbar { border-bottom-color: #000000 !important; }
+body.hc .icon-btn { background: #000000 !important; color: #FFFFFF !important; }
+body.hc .back-btn { background: #000000 !important; color: #FFFFFF !important; }
+body.hc .tts-bar { background: #000000 !important; }
+body.hc .toggle.on { background: #000000 !important; }
+body.hc .srow-icon { background: #000000 !important; color: #FFFFFF !important; }
+body.hc .lang-btn.active { background: #000000 !important; color: #FFFFFF !important; border-color: #000000 !important; }
+body.hc .fs-btn { background: #000000 !important; color: #FFFFFF !important; }
+body.hc input,body.hc textarea,body.hc select { background: #FFFFFF !important; border-color: #000000 !important; color: #000000 !important; border-width: 2px !important; }
+body.hc .fcard { border-color: #000000 !important; }
+body.hc .appt-card { background: #FFFFFF !important; box-shadow: 0 0 0 2px #000000 !important; }
+body.hc .dfield { box-shadow: 0 0 0 2px #000000 !important; }
+body.hc .inst-body { box-shadow: 0 0 0 2px #000000 !important; }
+body.hc .srow { box-shadow: 0 0 0 1px #000000 !important; }
+
+</style>
+</head>
+<body>
+<div id="app">
+
+  <header class="topbar">
+    <button class="icon-btn" id="backBtn" onclick="goBack()" style="display:none" aria-label="Zurück">
+      <i class="ti ti-arrow-left"></i>
+    </button>
+    <span class="topbar-title" id="topTitle">Termino<span>.</span></span>
+    <button class="icon-btn" id="ttsBtn" onclick="toggleTTS()" aria-label="Vorlesen">
+      <i class="ti ti-volume"></i>
+    </button>
+  </header>
+
+  <div class="tts-bar" id="ttsBar" style="display:none">
+    <i class="ti ti-ear"></i>
+    <span id="ttsBarText">Vorlesen aktiv — tippe auf Text</span>
+  </div>
+
+  <main class="content" id="mainContent">
+
+    <!-- PAGE: APPOINTMENTS -->
+    <div class="page active" id="page-appts">
+      <div id="apptList"></div>
+      <div id="apptDetail" style="display:none"></div>
+    </div>
+
+    <!-- PAGE: NEW -->
+    <div class="page" id="page-new">
+      <div class="fcard">
+        <div class="flabel"><i class="ti ti-building"></i> <span id="fl-inst">Institution</span></div>
+        <select id="f-inst">
+          <option value="">-- Wählen --</option>
+          <option value="RAV">🏢 RAV</option>
+          <option value="Sozialdienst">🤝 Sozialdienst</option>
+          <option value="Migrationsamt">🪪 Migrationsamt</option>
+          <option value="Asylbehörde">🏠 Asylbehörde (SEM)</option>
+          <option value="Schule">🏫 Schule / Kindergarten</option>
+          <option value="Arzt">🏥 Arzt / Ärztin</option>
+          <option value="Rechtsberatung">⚖️ Rechtsberatung</option>
+          <option value="Andere">📋 Andere</option>
+        </select>
+      </div>
+      <div class="fcard">
+        <div class="flabel"><i class="ti ti-calendar"></i> <span id="fl-date">Datum</span></div>
+        <input type="date" id="f-date"/>
+        <div class="flabel" style="margin-top:12px"><i class="ti ti-clock"></i> <span id="fl-time">Uhrzeit</span></div>
+        <input type="time" id="f-time"/>
+      </div>
+      <div class="fcard">
+        <div class="flabel"><i class="ti ti-map-pin"></i> <span id="fl-place">Ort / Adresse</span></div>
+        <input type="text" id="f-place" placeholder="z.B. Bahnhofstrasse 12, Raum 3"/>
+      </div>
+      <div class="fcard">
+        <div class="flabel"><i class="ti ti-user"></i> <span id="fl-contact">Kontaktperson</span></div>
+        <input type="text" id="f-contact" placeholder="Name, Funktion"/>
+      </div>
+      <div class="fcard prep-fcard">
+        <div class="flabel prep-fl"><i class="ti ti-bulb"></i> <span id="fl-prep">Vorbereitung — Was muss ich wissen?</span></div>
+        <textarea id="f-prep" placeholder="Dokumente mitbringen? Fragen? Infos..."></textarea>
+      </div>
+      <div class="fcard">
+        <div class="flabel"><i class="ti ti-notes"></i> <span id="fl-notes">Notizen</span></div>
+        <textarea id="f-notes" placeholder="Eigene Notizen..."></textarea>
+      </div>
+      <div class="fcard">
+        <div class="flabel"><i class="ti ti-paperclip"></i> <span id="fl-docs">Dokumente</span></div>
+        <input type="file" id="f-docs" multiple/>
+        <p class="docs-note" id="fl-docsnote">Dateien bleiben auf deinem Gerät. Keine Cloud.</p>
+      </div>
+      <button class="save-btn" id="saveBtn" onclick="saveAppt()">✓ Termin speichern</button>
+      <div style="height:20px"></div>
+    </div>
+
+    <!-- PAGE: INFO -->
+    <div class="page" id="page-info">
+      <div id="instList"></div>
+      <div id="instDetail" style="display:none"></div>
+    </div>
+
+    <!-- PAGE: SETTINGS -->
+    <div class="page" id="page-settings">
+      <div class="slabel" id="sl-lang">Sprache</div>
+      <div class="lang-grid" id="langGrid"></div>
+      <div class="slabel" id="sl-access">Zugänglichkeit</div>
+
+      <div class="srow">
+        <div class="srow-left">
+          <div class="srow-icon" style="background:#F5D5C3;color:#8B3A12"><i class="ti ti-text-size"></i></div>
+          <span id="sl-fs">Schriftgrösse</span>
+        </div>
+        <div class="fs-row">
+          <button class="fs-btn" onclick="chgFont(-1)" aria-label="Kleiner">A−</button>
+          <span class="fs-val" id="fsVal">100%</span>
+          <button class="fs-btn" onclick="chgFont(1)" aria-label="Grösser">A+</button>
+        </div>
+      </div>
+
+      <div class="srow" onclick="toggleTTS()" style="cursor:pointer">
+        <div class="srow-left">
+          <div class="srow-icon" style="background:#C8DCF5;color:#1A4A8A"><i class="ti ti-volume"></i></div>
+          <span id="sl-tts">Vorlesen</span>
+        </div>
+        <div class="toggle" id="tglTTS"></div>
+      </div>
+
+      <div class="srow" onclick="toggleContrast()" style="cursor:pointer">
+        <div class="srow-left">
+          <div class="srow-icon" style="background:#DDD0F5;color:#4A1A8A"><i class="ti ti-eye"></i></div>
+          <span id="sl-contrast">Hoher Kontrast</span>
+        </div>
+        <div class="toggle" id="tglContrast"></div>
+      </div>
+
+      <div class="srow" onclick="toggleEasy()" style="cursor:pointer">
+        <div class="srow-left">
+          <div class="srow-icon" style="background:#C3EDD0;color:#1A5A30"><i class="ti ti-abc"></i></div>
+          <span id="sl-easy">Einfache Sprache</span>
+        </div>
+        <div class="toggle" id="tglEasy"></div>
+      </div>
+
+      <div class="slabel" id="sl-data">Daten</div>
+      <div class="srow" style="flex-direction:column;align-items:flex-start;gap:5px;cursor:default">
+        <span style="font-size:16px;font-weight:800">Termino</span>
+        <span style="font-size:13px;color:var(--text3);font-weight:600" id="sl-privacy">Alle Daten bleiben auf diesem Gerät. Keine Cloud. Kein Login.</span>
+      </div>
+      <button class="danger-btn" onclick="clearAll()" id="clearBtn">
+        <i class="ti ti-trash"></i> <span id="sl-clear">Alle Termine löschen</span>
+      </button>
+      <div style="height:20px"></div>
+    </div>
+
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" id="nav-appts" onclick="showPage('appts')" aria-label="Termine">
+      <i class="ti ti-calendar"></i>
+      <span id="nl-appts">Termine</span>
+    </button>
+    <button class="nav-item" id="nav-new" onclick="showPage('new')" aria-label="Neu">
+      <i class="ti ti-plus"></i>
+      <span id="nl-new">Neu</span>
+    </button>
+    <button class="nav-item" id="nav-info" onclick="showPage('info')" aria-label="Info">
+      <i class="ti ti-info-circle"></i>
+      <span id="nl-info">Info</span>
+    </button>
+    <button class="nav-item" id="nav-settings" onclick="showPage('settings')" aria-label="Einstellungen">
+      <i class="ti ti-settings"></i>
+      <span id="nl-settings">Einst.</span>
+    </button>
+  </nav>
+</div>
+
+<script>
+/* ============================================================
+   TERMINO — Single-file PWA
+   ============================================================ */
+
+/* ---- TRANSLATIONS ---- */
+const TR = {
+  de:{name:'Deutsch',flag:'🇩🇪',tts:'de-DE',
+    topTitle:'Meine Termine',upcoming:'Kommende Termine',past:'Vergangene Termine',
+    inst:'Institution',date:'Datum',time:'Uhrzeit',place:'Ort / Adresse',
+    contact:'Kontaktperson',prep:'Vorbereitung — Was muss ich wissen?',
+    notes:'Notizen',docs:'Dokumente',docsnote:'Dateien bleiben auf deinem Gerät.',
+    save:'✓ Termin speichern',back:'Zurück',
+    navAppts:'Termine',navNew:'Neu',navInfo:'Info',navSettings:'Einst.',
+    instInfo:'Institutionen',ttsHint:'Vorlesen aktiv — tippe auf Text',
+    fsLabel:'Schriftgrösse',ttsLabel:'Vorlesen',contrastLabel:'Hoher Kontrast',
+    easyLabel:'Einfache Sprache',privacyLabel:'Alle Daten bleiben auf diesem Gerät. Keine Cloud.',
+    dataLabel:'Daten',clearLabel:'Alle Termine löschen',langLabel:'Sprache',accessLabel:'Zugänglichkeit',
+    emptyTitle:'Noch keine Termine',emptyText:'Tippe auf + um deinen ersten Termin hinzuzufügen.',
+    emptyCta:'Termin hinzufügen',confirmDel:'Diesen Termin löschen?',confirmClear:'Alle Termine löschen?',
+    editLabel:'Bearbeiten',deleteLabel:'Löschen',bringLabel:'Das mitbringen',stepsLabel:'Was passiert dort?'
+  },
+  en:{name:'English',flag:'🇬🇧',tts:'en-GB',
+    topTitle:'My Appointments',upcoming:'Upcoming',past:'Past',
+    inst:'Institution',date:'Date',time:'Time',place:'Location / Address',
+    contact:'Contact person',prep:'Preparation — What do I need to know?',
+    notes:'Notes',docs:'Documents',docsnote:'Files stay on your device.',
+    save:'✓ Save appointment',back:'Back',
+    navAppts:'Appts',navNew:'New',navInfo:'Info',navSettings:'Settings',
+    instInfo:'Institutions',ttsHint:'Read aloud on — tap text to hear',
+    fsLabel:'Font size',ttsLabel:'Read aloud',contrastLabel:'High contrast',
+    easyLabel:'Easy language',privacyLabel:'All data stays on this device. No cloud.',
+    dataLabel:'Data',clearLabel:'Delete all appointments',langLabel:'Language',accessLabel:'Accessibility',
+    emptyTitle:'No appointments yet',emptyText:'Tap + to add your first appointment.',
+    emptyCta:'Add appointment',confirmDel:'Delete this appointment?',confirmClear:'Delete all appointments?',
+    editLabel:'Edit',deleteLabel:'Delete',bringLabel:'What to bring',stepsLabel:'What happens there?'
+  },
+  fr:{name:'Français',flag:'🇫🇷',tts:'fr-FR',
+    topTitle:'Mes rendez-vous',upcoming:'À venir',past:'Passés',
+    inst:'Institution',date:'Date',time:'Heure',place:'Lieu / Adresse',
+    contact:'Personne de contact',prep:'Préparation — Que dois-je savoir?',
+    notes:'Notes',docs:'Documents',docsnote:'Les fichiers restent sur votre appareil.',
+    save:'✓ Enregistrer',back:'Retour',
+    navAppts:'RDV',navNew:'Nouveau',navInfo:'Info',navSettings:'Régl.',
+    instInfo:'Institutions',ttsHint:'Lecture vocale — touchez le texte',
+    fsLabel:'Taille de police',ttsLabel:'Lire à voix haute',contrastLabel:'Contraste élevé',
+    easyLabel:'Langue simple',privacyLabel:'Toutes les données restent sur cet appareil.',
+    dataLabel:'Données',clearLabel:'Supprimer tous les RDV',langLabel:'Langue',accessLabel:'Accessibilité',
+    emptyTitle:'Aucun rendez-vous',emptyText:'Touchez + pour ajouter un rendez-vous.',
+    emptyCta:'Ajouter un RDV',confirmDel:'Supprimer ce RDV?',confirmClear:'Supprimer tous les RDV?',
+    editLabel:'Modifier',deleteLabel:'Supprimer',bringLabel:'À apporter',stepsLabel:'Que se passe-t-il là-bas?'
+  },
+  it:{name:'Italiano',flag:'🇮🇹',tts:'it-IT',
+    topTitle:'I miei appuntamenti',upcoming:'Prossimi',past:'Passati',
+    inst:'Istituzione',date:'Data',time:'Ora',place:'Luogo / Indirizzo',
+    contact:'Persona di contatto',prep:'Preparazione — Cosa devo sapere?',
+    notes:'Note',docs:'Documenti',docsnote:'I file rimangono sul dispositivo.',
+    save:'✓ Salva',back:'Indietro',
+    navAppts:'Appunt.',navNew:'Nuovo',navInfo:'Info',navSettings:'Impost.',
+    instInfo:'Istituzioni',ttsHint:'Lettura attiva — tocca il testo',
+    fsLabel:'Dimensione font',ttsLabel:'Leggi ad alta voce',contrastLabel:'Alto contrasto',
+    easyLabel:'Lingua semplice',privacyLabel:'I dati rimangono sul dispositivo.',
+    dataLabel:'Dati',clearLabel:'Elimina tutti',langLabel:'Lingua',accessLabel:'Accessibilità',
+    emptyTitle:'Nessun appuntamento',emptyText:'Tocca + per aggiungere.',
+    emptyCta:'Aggiungi',confirmDel:'Eliminare?',confirmClear:'Eliminare tutti?',
+    editLabel:'Modifica',deleteLabel:'Elimina',bringLabel:'Cosa portare',stepsLabel:'Cosa succede lì?'
+  },
+  es:{name:'Español',flag:'🇪🇸',tts:'es-ES',
+    topTitle:'Mis citas',upcoming:'Próximas',past:'Pasadas',
+    inst:'Institución',date:'Fecha',time:'Hora',place:'Lugar / Dirección',
+    contact:'Persona de contacto',prep:'Preparación — ¿Qué necesito saber?',
+    notes:'Notas',docs:'Documentos',docsnote:'Los archivos quedan en tu dispositivo.',
+    save:'✓ Guardar cita',back:'Volver',
+    navAppts:'Citas',navNew:'Nueva',navInfo:'Info',navSettings:'Ajustes',
+    instInfo:'Instituciones',ttsHint:'Lectura activada — toca el texto',
+    fsLabel:'Tamaño de letra',ttsLabel:'Leer en voz alta',contrastLabel:'Alto contraste',
+    easyLabel:'Lenguaje sencillo',privacyLabel:'Todos los datos permanecen en este dispositivo.',
+    dataLabel:'Datos',clearLabel:'Eliminar todas las citas',langLabel:'Idioma',accessLabel:'Accesibilidad',
+    emptyTitle:'Sin citas',emptyText:'Toca + para añadir una cita.',
+    emptyCta:'Añadir cita',confirmDel:'¿Eliminar esta cita?',confirmClear:'¿Eliminar todo?',
+    editLabel:'Editar',deleteLabel:'Eliminar',bringLabel:'Qué llevar',stepsLabel:'¿Qué pasa allí?'
+  },
+  pt:{name:'Português',flag:'🇵🇹',tts:'pt-PT',
+    topTitle:'Meus compromissos',upcoming:'Próximos',past:'Anteriores',
+    inst:'Instituição',date:'Data',time:'Hora',place:'Local / Endereço',
+    contact:'Pessoa de contato',prep:'Preparação — O que devo saber?',
+    notes:'Notas',docs:'Documentos',docsnote:'Os arquivos ficam no dispositivo.',
+    save:'✓ Salvar',back:'Voltar',
+    navAppts:'Comp.',navNew:'Novo',navInfo:'Info',navSettings:'Config.',
+    instInfo:'Instituições',ttsHint:'Leitura ativa — toque no texto',
+    fsLabel:'Tamanho da fonte',ttsLabel:'Ler em voz alta',contrastLabel:'Alto contraste',
+    easyLabel:'Linguagem simples',privacyLabel:'Todos os dados ficam neste dispositivo.',
+    dataLabel:'Dados',clearLabel:'Excluir tudo',langLabel:'Idioma',accessLabel:'Acessibilidade',
+    emptyTitle:'Sem compromissos',emptyText:'Toque + para adicionar.',
+    emptyCta:'Adicionar',confirmDel:'Excluir?',confirmClear:'Excluir tudo?',
+    editLabel:'Editar',deleteLabel:'Excluir',bringLabel:'O que levar',stepsLabel:'O que acontece lá?'
+  },
+  ar:{name:'العربية',flag:'🇸🇾',tts:'ar-SA',
+    topTitle:'مواعيدي',upcoming:'المواعيد القادمة',past:'الماضية',
+    inst:'المؤسسة',date:'التاريخ',time:'الوقت',place:'المكان / العنوان',
+    contact:'الشخص المسؤول',prep:'التحضير — ماذا أحتاج أن أعرف؟',
+    notes:'ملاحظات',docs:'الوثائق',docsnote:'الملفات تبقى على هذا الجهاز.',
+    save:'✓ حفظ الموعد',back:'رجوع',
+    navAppts:'المواعيد',navNew:'جديد',navInfo:'معلومات',navSettings:'إعدادات',
+    instInfo:'المؤسسات',ttsHint:'القراءة بصوت — اضغط على النص',
+    fsLabel:'حجم الخط',ttsLabel:'القراءة بصوت',contrastLabel:'تباين عالٍ',
+    easyLabel:'لغة بسيطة',privacyLabel:'جميع البيانات على هذا الجهاز فقط.',
+    dataLabel:'البيانات',clearLabel:'حذف جميع المواعيد',langLabel:'اللغة',accessLabel:'إمكانية الوصول',
+    emptyTitle:'لا مواعيد بعد',emptyText:'اضغط + لإضافة موعد.',
+    emptyCta:'إضافة موعد',confirmDel:'حذف هذا الموعد؟',confirmClear:'حذف كل المواعيد؟',
+    editLabel:'تعديل',deleteLabel:'حذف',bringLabel:'ما تحتاج إحضاره',stepsLabel:'ماذا يحدث هناك؟'
+  },
+  tr:{name:'Türkçe',flag:'🇹🇷',tts:'tr-TR',
+    topTitle:'Randevularım',upcoming:'Yaklaşan',past:'Geçmiş',
+    inst:'Kurum',date:'Tarih',time:'Saat',place:'Yer / Adres',
+    contact:'İletişim kişisi',prep:'Hazırlık — Ne bilmem gerekiyor?',
+    notes:'Notlar',docs:'Belgeler',docsnote:'Dosyalar cihazda kalır.',
+    save:'✓ Kaydet',back:'Geri',
+    navAppts:'Randevu',navNew:'Yeni',navInfo:'Bilgi',navSettings:'Ayarlar',
+    instInfo:'Kurumlar',ttsHint:'Sesli okuma açık — metne dokun',
+    fsLabel:'Yazı boyutu',ttsLabel:'Sesli okuma',contrastLabel:'Yüksek kontrast',
+    easyLabel:'Kolay dil',privacyLabel:'Tüm veriler bu cihazda kalır.',
+    dataLabel:'Veriler',clearLabel:'Tüm randevuları sil',langLabel:'Dil',accessLabel:'Erişilebilirlik',
+    emptyTitle:'Randevu yok',emptyText:'+ ile randevu ekle.',
+    emptyCta:'Randevu ekle',confirmDel:'Bu randevuyu sil?',confirmClear:'Tümünü sil?',
+    editLabel:'Düzenle',deleteLabel:'Sil',bringLabel:'Ne getirmeli',stepsLabel:'Orada ne olur?'
+  },
+  uk:{name:'Українська',flag:'🇺🇦',tts:'uk-UA',
+    topTitle:'Мої зустрічі',upcoming:'Майбутні',past:'Минулі',
+    inst:'Установа',date:'Дата',time:'Час',place:'Місце / Адреса',
+    contact:'Контактна особа',prep:'Підготовка — Що мені потрібно знати?',
+    notes:'Нотатки',docs:'Документи',docsnote:'Файли зберігаються на пристрої.',
+    save:'✓ Зберегти',back:'Назад',
+    navAppts:'Зустрічі',navNew:'Нова',navInfo:'Інфо',navSettings:'Налашт.',
+    instInfo:'Установи',ttsHint:'Читання вголос — торкніться тексту',
+    fsLabel:'Розмір шрифту',ttsLabel:'Читати вголос',contrastLabel:'Високий контраст',
+    easyLabel:'Проста мова',privacyLabel:'Усі дані залишаються на пристрої.',
+    dataLabel:'Дані',clearLabel:'Видалити всі зустрічі',langLabel:'Мова',accessLabel:'Доступність',
+    emptyTitle:'Немає зустрічей',emptyText:'Натисніть + щоб додати.',
+    emptyCta:'Додати зустріч',confirmDel:'Видалити?',confirmClear:'Видалити все?',
+    editLabel:'Редагувати',deleteLabel:'Видалити',bringLabel:'Що взяти з собою',stepsLabel:'Що там відбувається?'
+  },
+  ru:{name:'Русский',flag:'🇷🇺',tts:'ru-RU',
+    topTitle:'Мои встречи',upcoming:'Предстоящие',past:'Прошедшие',
+    inst:'Учреждение',date:'Дата',time:'Время',place:'Место / Адрес',
+    contact:'Контактное лицо',prep:'Подготовка — Что мне нужно знать?',
+    notes:'Заметки',docs:'Документы',docsnote:'Файлы хранятся на устройстве.',
+    save:'✓ Сохранить',back:'Назад',
+    navAppts:'Встречи',navNew:'Новая',navInfo:'Инфо',navSettings:'Настр.',
+    instInfo:'Учреждения',ttsHint:'Озвучивание включено — нажмите текст',
+    fsLabel:'Размер шрифта',ttsLabel:'Озвучивание',contrastLabel:'Высокий контраст',
+    easyLabel:'Простой язык',privacyLabel:'Все данные на устройстве.',
+    dataLabel:'Данные',clearLabel:'Удалить все встречи',langLabel:'Язык',accessLabel:'Доступность',
+    emptyTitle:'Нет встреч',emptyText:'Нажмите + для добавления.',
+    emptyCta:'Добавить встречу',confirmDel:'Удалить?',confirmClear:'Удалить всё?',
+    editLabel:'Редактировать',deleteLabel:'Удалить',bringLabel:'Что взять с собой',stepsLabel:'Что там происходит?'
+  },
+  sq:{name:'Shqip',flag:'🇦🇱',tts:'sq',
+    topTitle:'Takimet e mia',upcoming:'Të ardhshme',past:'Të kaluara',
+    inst:'Institucioni',date:'Data',time:'Ora',place:'Vendi / Adresa',
+    contact:'Personi i kontaktit',prep:'Përgatitja — Çfarë duhet të di?',
+    notes:'Shënime',docs:'Dokumente',docsnote:'Skedarët ruhen në pajisje.',
+    save:'✓ Ruaj takimin',back:'Kthehu',
+    navAppts:'Takime',navNew:'I ri',navInfo:'Info',navSettings:'Cilës.',
+    instInfo:'Institucionet',ttsHint:'Leximi me zë — trokitni tekstin',
+    fsLabel:'Madhësia e shkronjave',ttsLabel:'Lexo me zë',contrastLabel:'Kontrast i lartë',
+    easyLabel:'Gjuhë e thjeshtë',privacyLabel:'Të gjitha të dhënat në pajisje.',
+    dataLabel:'Të dhënat',clearLabel:'Fshi të gjitha',langLabel:'Gjuha',accessLabel:'Aksesueshmëria',
+    emptyTitle:'Nuk ka takime',emptyText:'Shtypni + për të shtuar.',
+    emptyCta:'Shto takim',confirmDel:'Fshi këtë takim?',confirmClear:'Fshi të gjitha?',
+    editLabel:'Ndrysho',deleteLabel:'Fshi',bringLabel:'Çfarë të sjellësh',stepsLabel:'Çfarë ndodh atje?'
+  },
+  sr:{name:'Srpski',flag:'🇷🇸',tts:'sr',
+    topTitle:'Moji termini',upcoming:'Predstojeći',past:'Prošli',
+    inst:'Institucija',date:'Datum',time:'Vreme',place:'Mesto / Adresa',
+    contact:'Kontakt osoba',prep:'Priprema — Šta treba da znam?',
+    notes:'Beleške',docs:'Dokumenti',docsnote:'Fajlovi ostaju na uređaju.',
+    save:'✓ Sačuvaj',back:'Nazad',
+    navAppts:'Termini',navNew:'Novi',navInfo:'Info',navSettings:'Podešav.',
+    instInfo:'Institucije',ttsHint:'Čitanje na glas — dodirnite tekst',
+    fsLabel:'Veličina fonta',ttsLabel:'Čitaj naglas',contrastLabel:'Visoki kontrast',
+    easyLabel:'Jednostavan jezik',privacyLabel:'Svi podaci ostaju na uređaju.',
+    dataLabel:'Podaci',clearLabel:'Obriši sve termine',langLabel:'Jezik',accessLabel:'Pristupačnost',
+    emptyTitle:'Nema termina',emptyText:'Pritisnite + za dodavanje.',
+    emptyCta:'Dodaj termin',confirmDel:'Obrisati ovaj termin?',confirmClear:'Obrisati sve?',
+    editLabel:'Uredi',deleteLabel:'Obriši',bringLabel:'Šta poneti',stepsLabel:'Šta se tamo dešava?'
+  },
+  sw:{name:'Kiswahili',flag:'🇹🇿',tts:'sw',
+    topTitle:'Miadi yangu',upcoming:'Ijayo',past:'Iliyopita',
+    inst:'Taasisi',date:'Tarehe',time:'Wakati',place:'Mahali / Anwani',
+    contact:'Mtu wa mawasiliano',prep:'Maandalizi — Ninahitaji kujua nini?',
+    notes:'Maelezo',docs:'Nyaraka',docsnote:'Faili zinabaki kwenye kifaa chako.',
+    save:'✓ Hifadhi miadi',back:'Rudi',
+    navAppts:'Miadi',navNew:'Mpya',navInfo:'Habari',navSettings:'Mipangilio',
+    instInfo:'Taasisi',ttsHint:'Usomaji wa sauti — gusa maandishi',
+    fsLabel:'Ukubwa wa fonti',ttsLabel:'Soma kwa sauti',contrastLabel:'Mwangaza mkubwa',
+    easyLabel:'Lugha rahisi',privacyLabel:'Data zote zinabaki kwenye kifaa hiki.',
+    dataLabel:'Data',clearLabel:'Futa miadi yote',langLabel:'Lugha',accessLabel:'Upatikanaji',
+    emptyTitle:'Hakuna miadi',emptyText:'Bonyeza + kuongeza miadi.',
+    emptyCta:'Ongeza miadi',confirmDel:'Futa miadi hii?',confirmClear:'Futa yote?',
+    editLabel:'Hariri',deleteLabel:'Futa',bringLabel:'Unahitaji kuleta nini',stepsLabel:'Kinachofanyika huko?'
+  },
+  ti:{name:'ትግርኛ',flag:'🇪🇷',tts:'ti',
+    topTitle:'ቆጸራታተይ',upcoming:'ዝመጻ',past:'ዝሓለፉ',
+    inst:'ትካል',date:'ዕለት',time:'ሰዓት',place:'ቦታ / ኣድራሻ',
+    contact:'ሰብ ርክብ',prep:'ምድላው — እንታይ ክፈልጥ ኣለኒ?',
+    notes:'መዘክር',docs:'ሰነዳት',docsnote:'ፋይላት ኣብ መሳርሒ ጥራይ ይቕመጡ።',
+    save:'✓ ቆጸራ ዓቅብ',back:'ምለስ',
+    navAppts:'ቆጸራ',navNew:'ሓዲሽ',navInfo:'ሓበሬታ',navSettings:'ምድላዋት',
+    instInfo:'ትካላት',ttsHint:'ምንባብ ብድምጺ — ኣብ ጽሑፍ ጠውቕ',
+    fsLabel:'ዓቐን ፊደል',ttsLabel:'ብድምጺ ኣንብብ',contrastLabel:'ልዑል ንጽሮት',
+    easyLabel:'ቀሊል ቋንቋ',privacyLabel:'ኩሉ ዳታ ኣብዚ መሳርሒ ጥራይ ይቕመጥ።',
+    dataLabel:'ዳታ',clearLabel:'ኩሎም ቆጸራታት ደምስስ',langLabel:'ቋንቋ',accessLabel:'ምቹእነት',
+    emptyTitle:'ቆጸራ የለን',emptyText:'+ ምሓዝ ዝወስኽ።',
+    emptyCta:'ቆጸራ ወስኽ',confirmDel:'እዚ ቆጸራ ደምስስ?',confirmClear:'ኩሎም ደምስስ?',
+    editLabel:'ኣስተካኽል',deleteLabel:'ደምስስ',bringLabel:'እንታይ ምምጻእ',stepsLabel:'ኣብኡ እንታይ ይካየድ?'
+  }
+};
+
+/* ---- INSTITUTION DATA ---- */
+const INSTS = [
+  {id:'rav',emoji:'🏢',color:'#2A6DB5',colorLight:'#C8DCF5',
+   name:'RAV',short:'Regionales Arbeitsvermittlungszentrum',
+   desc:'Das RAV hilft dir, eine neue Arbeit zu finden. Wenn du keine Arbeit hast, musst du dich beim RAV anmelden. Du bekommst Geld, solange du Arbeit suchst.',
+   descEasy:'Das RAV hilft dir. Du suchst Arbeit. Das RAV gibt dir Geld. Solange du keine Arbeit hast.',
+   steps:['Du meldest dich arbeitslos. Das machst du beim RAV in deiner Gemeinde.','Du hast regelmässige Gespräche mit einem Berater oder einer Beraterin.','Du suchst aktiv nach Arbeit und schickst Bewerbungen.','Du berichtest dem RAV, was du gemacht hast. Das ist Pflicht.'],
+   stepsEasy:['Du gehst zum RAV. Du sagst: Ich habe keine Arbeit.','Du triffst eine Person vom RAV. Sie helfen dir.','Du suchst Arbeit. Du schreibst Briefe an Firmen.','Du sagst dem RAV was du gemacht hast. Das musst du tun.'],
+   bring:['Pass oder Ausweis','Arbeitsvertrag (falls vorhanden)','Lohnabrechnungen der letzten Monate','Bankkontonummer']
+  },
+  {id:'soz',emoji:'🤝',color:'#2A8B4A',colorLight:'#C3EDD0',
+   name:'Sozialdienst',short:'Sozialhilfe & finanzielle Unterstützung',
+   desc:'Der Sozialdienst hilft Menschen mit finanziellen Problemen. Du kannst Geld bekommen für Essen, Wohnen und Kleidung.',
+   descEasy:'Du hast nicht genug Geld. Der Sozialdienst hilft dir. Du bekommst Geld. Für Essen. Für Wohnen. Für Kleidung.',
+   steps:['Du meldest dich beim Sozialdienst in deiner Gemeinde an.','Du bringst alle wichtigen Dokumente mit.','Du hast ein Gespräch mit einer Sozialarbeiterin oder einem Sozialarbeiter.','Du bekommst eine Entscheidung schriftlich per Post.'],
+   stepsEasy:['Du gehst zum Sozialdienst in deiner Gemeinde.','Du bringst deine Papiere mit.','Du redest mit einer Person. Sie fragt dich.','Du bekommst einen Brief. Im Brief steht die Antwort.'],
+   bring:['Pass oder Ausweis','Mietvertrag','Kontoauszug (letzte 3 Monate)','Belege für Ausgaben']
+  },
+  {id:'mig',emoji:'🪪',color:'#6B3DAB',colorLight:'#DDD0F5',
+   name:'Migrationsamt',short:'Aufenthaltsbewilligung & Ausweise',
+   desc:'Das Migrationsamt entscheidet, ob du in der Schweiz leben und arbeiten darfst. Du brauchst eine Bewilligung (B, C, F, N...).',
+   descEasy:'Das Migrationsamt gibt dir eine Erlaubnis. Mit der Erlaubnis darfst du in der Schweiz wohnen. Und arbeiten.',
+   steps:['Du weisst, welche Bewilligung du brauchst.','Du füllst das richtige Formular aus.','Du bringst alle Dokumente mit.','Du wartest auf den Entscheid — das kann Wochen dauern.'],
+   stepsEasy:['Du fragst: Welche Erlaubnis brauche ich?','Du füllst ein Formular aus.','Du bringst alle Papiere mit.','Du wartest. Das dauert lange. Manchmal viele Wochen.'],
+   bring:['Pass','Passfotos','Ausgefülltes Formular','Nachweis Wohnadresse','Einkommensnachweis']
+  },
+  {id:'asyl',emoji:'🏠',color:'#C45C2A',colorLight:'#F5D5C3',
+   name:'Asylbehörde (SEM)',short:'Staatssekretariat für Migration',
+   desc:'Das SEM entscheidet über Asylgesuche. Sie prüfen, ob du in der Schweiz Schutz bekommen kannst.',
+   descEasy:'Das SEM entscheidet. Darfst du in der Schweiz bleiben? Du erzählst deine Geschichte. Sie hören zu.',
+   steps:['Du hast ein Erstgespräch. Du erklärst, warum du Schutz brauchst.','Du wirst befragt (Anhörung). Das ist sehr wichtig.','Das SEM prüft deine Situation — das dauert Zeit.','Du bekommst einen schriftlichen Entscheid.'],
+   stepsEasy:['Du redest mit einer Person. Du sagst warum du Hilfe brauchst.','Du wirst befragt. Das ist sehr wichtig. Sei ehrlich.','Das SEM wartet und prüft. Das dauert lange.','Du bekommst einen Brief. Im Brief steht die Entscheidung.'],
+   bring:['Alle Identitätsdokumente','Beweise für Gefährdung','Wenn möglich: Rechtsbeistand mitnehmen']
+  },
+  {id:'schule',emoji:'🏫',color:'#D4920A',colorLight:'#FBF0CB',
+   name:'Schule / Kindergarten',short:'Bildung & Anmeldung',
+   desc:'In der Schweiz müssen alle Kinder zur Schule gehen. Das ist kostenlos und Pflicht.',
+   descEasy:'Dein Kind muss zur Schule. Das ist Pflicht. Die Schule ist gratis. Alle Kinder gehen zur Schule.',
+   steps:['Du gehst zur Schule in deiner Gemeinde.','Du bringst den Pass deines Kindes mit.','Du meldest dein Kind beim Schulsekretariat an.','Du bekommst Infos über Schulbeginn und Zeiten.'],
+   stepsEasy:['Du gehst in die Schule neben dir.','Du nimmst den Pass deines Kindes mit.','Du sagst: Ich möchte mein Kind anmelden.','Du bekommst einen Brief. Mit dem Datum für den ersten Schultag.'],
+   bring:['Pass oder Geburtsurkunde des Kindes','Wohnadresse','Impfausweis (empfohlen)','Frühere Schulzeugnisse (falls vorhanden)']
+  },
+  {id:'rechts',emoji:'⚖️',color:'#B52A2A',colorLight:'#F5C8C8',
+   name:'Rechtsberatung',short:'Rechtliche Unterstützung & Beratung',
+   desc:'Eine Rechtsberatungsstelle hilft dir kostenlos oder günstig bei Rechtsfragen — zum Beispiel bei Problemen mit Bewilligung oder Arbeit.',
+   descEasy:'Du hast ein Problem. Zum Beispiel mit Papieren. Oder mit Arbeit. Die Rechtsberatung hilft dir. Oft gratis.',
+   steps:['Du rufst an oder gehst persönlich hin.','Du erklärst dein Problem.','Der Berater erklärt dir deine Rechte.','Sie helfen dir mit Briefen oder Formularen.'],
+   stepsEasy:['Du rufst an. Oder du gehst hin.','Du sagst was dein Problem ist.','Die Person sagt dir was du tun kannst.','Sie helfen dir Briefe zu schreiben.'],
+   bring:['Alle relevanten Dokumente','Briefe oder Entscheide','Aufenthaltsdokumente','Notizen zu deiner Situation']
+  }
+];
+
+/* ---- INST COLOR MAP ---- */
+const INST_COLORS = {
+  'RAV':{c:'#2A6DB5',l:'#C8DCF5'},
+  'Sozialdienst':{c:'#2A8B4A',l:'#C3EDD0'},
+  'Migrationsamt':{c:'#6B3DAB',l:'#DDD0F5'},
+  'Asylbehörde':{c:'#C45C2A',l:'#F5D5C3'},
+  'Schule':{c:'#D4920A',l:'#FBF0CB'},
+  'Arzt':{c:'#0A8B8B',l:'#C3EDED'},
+  'Rechtsberatung':{c:'#B52A2A',l:'#F5C8C8'},
+  'Andere':{c:'#5A5A5A',l:'#E0E0E0'}
+};
+
+/* ---- STATE ---- */
+const KEY = 'termino_v2';
+let S = {lang:'de',tts:false,contrast:false,easy:false,font:100,appts:[],nextId:1};
+let currentPage = 'appts';
+let detailOpen = false;
+let instDetailOpen = false;
+let editingId = null;
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function load(){try{const r=localStorage.getItem(KEY);if(r)Object.assign(S,JSON.parse(r));}catch(e){}}
+function t(k){return(TR[S.lang]||TR.de)[k]||TR.de[k]||k;}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+function fmtDate(d,lang){
+  if(!d)return'';
+  try{return new Date(d+'T12:00:00').toLocaleDateString(lang==='ar'?'ar-SA':lang==='ti'?'de-DE':lang,{weekday:'long',day:'numeric',month:'long',year:'numeric'});}
+  catch(e){return d;}
+}
+function fmtDateShort(d,lang){
+  if(!d)return'';
+  try{return new Date(d+'T12:00:00').toLocaleDateString(lang==='ar'?'ar-SA':lang==='ti'?'de-DE':lang,{day:'numeric',month:'short'});}
+  catch(e){return d;}
+}
+function isUpcoming(a){
+  if(!a.date)return true;
+  return new Date(a.date+'T'+(a.time||'23:59')+':00')>=new Date();
+}
+function instColor(name){
+  for(const k of Object.keys(INST_COLORS)){if(name&&name.includes(k))return INST_COLORS[k];}
+  return{c:'#5A5A5A',l:'#E0E0E0'};
+}
+
+/* ---- RENDER APPOINTMENTS ---- */
+function renderAppts(){
+  const list = document.getElementById('apptList');
+  const detail = document.getElementById('apptDetail');
+  if(detailOpen){list.style.display='none';detail.style.display='block';}
+  else{list.style.display='block';detail.style.display='none';}
+  if(detailOpen)return;
+
+  const up = S.appts.filter(isUpcoming).sort((a,b)=>(a.date+a.time)<(b.date+b.time)?-1:1);
+  const pa = S.appts.filter(a=>!isUpcoming(a)).sort((a,b)=>(a.date+a.time)>(b.date+b.time)?-1:1);
+
+  let html='';
+  if(S.appts.length===0){
+    html=`<div class="empty">
+      <span class="empty-icon">📅</span>
+      <p><strong>${esc(t('emptyTitle'))}</strong><br>${esc(t('emptyText'))}</p>
+      <button class="empty-cta" onclick="showPage('new')"><i class="ti ti-plus"></i>${esc(t('emptyCta'))}</button>
+    </div>`;
+  } else {
+    if(up.length){
+      html+=`<div class="slabel">${esc(t('upcoming'))}</div>`;
+      up.forEach(a=>{html+=apptCard(a,false);});
+    }
+    if(pa.length){
+      html+=`<div class="slabel" style="margin-top:18px">${esc(t('past'))}</div>`;
+      pa.forEach(a=>{html+=apptCard(a,true);});
+    }
+  }
+  list.innerHTML=html;
+  if(S.tts)addTTS();
+}
+
+function apptCard(a,isPast){
+  const ic=instColor(a.institution);
+  const ds=fmtDateShort(a.date,S.lang);
+  return`<div class="appt-card${isPast?' past':''}" onclick="openAppt(${a.id})" role="button" tabindex="0" style="border-left:6px solid ${S.contrast?'#000000':ic.c}">
+    <div class="appt-card-body">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px">
+        <span class="appt-inst">${esc(a.institution)}</span>
+        <span class="appt-badge" style="background:${isPast?'#E8E0D8':'" + ic.l + "'};${isPast?'':'background:'+ic.l+';color:'+ic.c}">${isPast?'✓ '+esc(ds):esc(ds)}</span>
+      </div>
+      ${a.time?`<div class="appt-meta" style="color:${S.contrast?'#000000':ic.c}"><i class="ti ti-clock"></i>${esc(a.time)}</div>`:''}
+      ${a.place?`<div class="appt-meta"><i class="ti ti-map-pin" style="color:${S.contrast?'#000000':ic.c}"></i>${esc(a.place)}</div>`:''}
+      ${a.prep?`<div class="appt-meta" style="margin-top:6px;color:#8A5A00"><i class="ti ti-bulb"></i>Vorbereitung vorhanden</div>`:''}
+    </div>
+  </div>`;
+}
+
+function openAppt(id){
+  const a=S.appts.find(x=>x.id===id);if(!a)return;
+  detailOpen=true;
+  const ic=instColor(a.institution);
+  const ds=fmtDate(a.date,S.lang);
+  let html=`<button class="back-btn" onclick="closeDetail()"><i class="ti ti-arrow-left"></i>${esc(t('back'))}</button>
+  <div style="background:${S.contrast?'#000000':'linear-gradient(135deg,'+ic.c+','+ic.c+'CC)'};border-radius:20px;padding:18px;margin-bottom:12px;display:flex;align-items:center;gap:14px">
+    <div style="width:56px;height:56px;border-radius:14px;background:rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:center;font-size:30px;flex-shrink:0">${(INSTS.find(x=>a.institution&&(a.institution.includes(x.name)||x.name.includes(a.institution.split(' ')[0])))?.emoji)||'📋'}</div>
+    <div><div style="font-size:22px;font-weight:900;color:#fff">${esc(a.institution)}</div>${ds?`<div style="font-size:13px;color:rgba(255,255,255,0.85);margin-top:3px;font-weight:600">${esc(ds)}${a.time?' — '+esc(a.time):''}</div>`:''}</div>
+  </div>`;
+
+  if(a.place)html+=dfield('ti-map-pin',t('place'),a.place,ic.c);
+  if(a.contact)html+=dfield('ti-user',t('contact'),a.contact,ic.c);
+  if(a.prep)html+=`<div class="prep-box"><div class="prep-label">💡 ${esc(t('prep'))}</div><div class="prep-value">${esc(a.prep)}</div></div>`;
+  if(a.notes)html+=dfield('ti-notes',t('notes'),a.notes,ic.c);
+  if(a.docs&&a.docs.length)html+=dfield('ti-paperclip',t('docs'),a.docs.join(', '),ic.c);
+
+  html+=`<div class="action-row">
+    <button class="act-btn" onclick="editAppt(${a.id})"><i class="ti ti-edit"></i>${esc(t('editLabel'))}</button>
+    <button class="act-btn danger" onclick="delAppt(${a.id})"><i class="ti ti-trash"></i>${esc(t('deleteLabel'))}</button>
+  </div>`;
+
+  document.getElementById('apptDetail').innerHTML=html;
+  renderAppts();
+  document.getElementById('mainContent').scrollTop=0;
+  if(S.tts)addTTS();
+}
+
+function dfield(icon,label,value,color){
+  return`<div class="dfield"><div class="dfield-label" style="color:${S.contrast?'#000000':color}"><i class="ti ${icon}"></i>${esc(label)}</div><div class="dfield-value">${esc(value)}</div></div>`;
+}
+
+function closeDetail(){detailOpen=false;editingId=null;renderAppts();}
+
+function delAppt(id){
+  if(!confirm(t('confirmDel')))return;
+  S.appts=S.appts.filter(a=>a.id!==id);
+  save();closeDetail();
+}
+
+function editAppt(id){
+  const a=S.appts.find(x=>x.id===id);if(!a)return;
+  editingId=id;
+  showPage('new');
+  setTimeout(()=>{
+    document.getElementById('f-inst').value=a.institution||'';
+    document.getElementById('f-date').value=a.date||'';
+    document.getElementById('f-time').value=a.time||'';
+    document.getElementById('f-place').value=a.place||'';
+    document.getElementById('f-contact').value=a.contact||'';
+    document.getElementById('f-prep').value=a.prep||'';
+    document.getElementById('f-notes').value=a.notes||'';
+  },50);
+}
+
+/* ---- SAVE ---- */
+function saveAppt(){
+  const inst=document.getElementById('f-inst').value;
+  if(!inst){alert(t('inst')+' ?');return;}
+  const fi=document.getElementById('f-docs');
+  const docs=fi.files.length?Array.from(fi.files).map(f=>f.name):(editingId?(S.appts.find(a=>a.id===editingId)||{}).docs||[]:[]);
+  const appt={
+    id:editingId||S.nextId++,
+    institution:inst,
+    date:document.getElementById('f-date').value,
+    time:document.getElementById('f-time').value,
+    place:document.getElementById('f-place').value,
+    contact:document.getElementById('f-contact').value,
+    prep:document.getElementById('f-prep').value,
+    notes:document.getElementById('f-notes').value,
+    docs:docs
+  };
+  if(editingId){const i=S.appts.findIndex(a=>a.id===editingId);if(i>=0)S.appts[i]=appt;}
+  else S.appts.push(appt);
+  editingId=null;save();showPage('appts');
+}
+
+function clearAll(){if(!confirm(t('confirmClear')))return;S.appts=[];S.nextId=1;save();renderAppts();}
+
+/* ---- INSTITUTIONS ---- */
+function renderInsts(){
+  const lv=document.getElementById('instList');
+  const dv=document.getElementById('instDetail');
+  if(instDetailOpen){lv.style.display='none';dv.style.display='block';}
+  else{lv.style.display='block';dv.style.display='none';}
+  if(instDetailOpen)return;
+
+  let html=`<div class="slabel">${esc(t('instInfo'))}</div><div class="inst-grid">`;
+  INSTS.forEach(inst=>{
+    html+=`<div class="inst-tile" onclick="openInst('${inst.id}')" style="border-color:${S.contrast?'#000000':inst.colorLight};border-width:${S.contrast?'2px':'1px'}" role="button" tabindex="0">
+      <div class="inst-tile-icon" style="background:${S.contrast?'#000000':inst.colorLight};color:${S.contrast?'#FFFFFF':inst.color}">${inst.emoji}</div>
+      <div><div class="inst-tile-name">${esc(inst.name)}</div><div class="inst-tile-short">${esc(inst.short)}</div></div>
+    </div>`;
+  });
+  html+='</div>';
+  lv.innerHTML=html;
+  if(S.tts)addTTS();
+}
+
+function openInst(id){
+  const inst=INSTS.find(x=>x.id===id);if(!inst)return;
+  instDetailOpen=true;
+  let html=`<button class="back-btn" onclick="closeInstDetail()"><i class="ti ti-arrow-left"></i>${esc(t('back'))}</button>
+  <div class="inst-detail-header" style="background:${S.contrast?'#000000':'linear-gradient(135deg,'+inst.color+','+inst.color+'BB)'}">
+    <div class="inst-detail-bigicon">${inst.emoji}</div>
+    <div><div class="inst-detail-name">${esc(inst.name)}</div><div class="inst-detail-short">${esc(inst.short)}</div></div>
+  </div>
+  <div class="inst-body">
+    <div class="inst-desc">${esc(S.easy&&inst.descEasy?inst.descEasy:inst.desc)}</div>
+    <div class="inst-section" style="color:${S.contrast?'#000000':inst.color}">${esc(t('stepsLabel'))}</div>
+    ${(S.easy&&inst.stepsEasy?inst.stepsEasy:inst.steps).map((s,i)=>`<div class="inst-step"><div class="inst-step-num" style="background:${S.contrast?'#000000':inst.color}">${i+1}</div><div class="inst-step-text">${esc(s)}</div></div>`).join('')}
+  </div>
+  <div class="inst-body">
+    <div class="inst-section" style="color:${S.contrast?'#000000':inst.color}">📎 ${esc(t('bringLabel'))}</div>
+    ${inst.bring.map(b=>`<div class="bring-row"><i class="ti ti-circle-check" style="color:${S.contrast?'#000000':inst.color}"></i><span>${esc(b)}</span></div>`).join('')}
+  </div>`;
+
+  document.getElementById('instDetail').innerHTML=html;
+  renderInsts();
+  document.getElementById('mainContent').scrollTop=0;
+  if(S.tts)addTTS();
+}
+
+function closeInstDetail(){instDetailOpen=false;renderInsts();}
+
+/* ---- PAGES ---- */
+function showPage(name){
+  currentPage=name;
+  if(name==='appts'&&!detailOpen){detailOpen=false;}
+  if(name!=='appts'){detailOpen=false;}
+  if(name!=='info'){instDetailOpen=false;}
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.getElementById('nav-'+name).classList.add('active');
+  document.getElementById('mainContent').scrollTop=0;
+  if(name==='new'&&!editingId)resetForm();
+  if(name==='appts')renderAppts();
+  if(name==='info')renderInsts();
+  if(name==='settings')renderSettings();
+  applyUI();
+}
+
+function goBack(){
+  if(detailOpen){closeDetail();return;}
+  if(instDetailOpen){closeInstDetail();return;}
+}
+
+function resetForm(){
+  ['f-inst','f-date','f-time','f-place','f-contact','f-prep','f-notes'].forEach(id=>{
+    const el=document.getElementById(id);if(el)el.value='';
+  });
+  const fd=document.getElementById('f-docs');if(fd)fd.value='';
+  editingId=null;
+}
+
+/* ---- TTS ---- */
+function toggleTTS(){S.tts=!S.tts;if(!S.tts&&window.speechSynthesis)window.speechSynthesis.cancel();save();applyUI();if(S.tts)addTTS();else removeTTS();}
+function speak(txt){
+  if(!window.speechSynthesis)return;
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(txt.trim());
+  u.lang=(TR[S.lang]||TR.de).tts;
+  window.speechSynthesis.speak(u);
+}
+function addTTS(){
+  document.querySelectorAll('.appt-inst,.appt-meta,.dfield-value,.prep-value,.inst-tile-name,.inst-tile-short,.inst-desc,.inst-step-text,.bring-row span').forEach(el=>{
+    if(!el._tts){el._tts=true;el.style.cursor='pointer';el.addEventListener('click',function(e){if(S.tts){e.stopPropagation();speak(this.textContent);}});}
+  });
+}
+function removeTTS(){document.querySelectorAll('[data-tts]').forEach(el=>{el.style.cursor='';});}
+
+/* ---- ACCESSIBILITY ---- */
+function toggleContrast(){S.contrast=!S.contrast;save();applyAll();}
+function toggleEasy(){S.easy=!S.easy;save();applyAll();}
+function chgFont(d){S.font=Math.max(80,Math.min(160,S.font+d*10));save();applyUI();}
+
+/* ---- LANGUAGE ---- */
+function setLang(code){S.lang=code;save();applyAll();}
+
+/* ---- APPLY UI ---- */
+function applyUI(){
+  const root=document.documentElement;
+  // High contrast — affects ALL CSS variables and forces body class
+  if(S.contrast){
+    root.style.setProperty('--text','#000000');
+    root.style.setProperty('--text2','#000000');
+    root.style.setProperty('--text3','#333333');
+    root.style.setProperty('--bg','#FFFFFF');
+    root.style.setProperty('--surface','#FFFFFF');
+    root.style.setProperty('--border','rgba(0,0,0,0.5)');
+    root.style.setProperty('--terra','#000000');
+    root.style.setProperty('--terra-light','#000000');
+    root.style.setProperty('--terra-dark','#000000');
+    root.style.setProperty('--yellow','#000000');
+    root.style.setProperty('--yellow-light','#FFFDE0');
+    root.style.setProperty('--prep-bg','#FFFDE0');
+    root.style.setProperty('--prep-border','#888800');
+    root.style.setProperty('--prep-label','#444400');
+    root.style.setProperty('--prep-text','#222200');
+    document.body.classList.add('hc');
+  } else {
+    root.style.setProperty('--text','#1C0F08');
+    root.style.setProperty('--text2','#5A3828');
+    root.style.setProperty('--text3','#9A7060');
+    root.style.setProperty('--bg','#FBF7F3');
+    root.style.setProperty('--surface','#FFFFFF');
+    root.style.setProperty('--border','rgba(180,100,50,0.15)');
+    root.style.setProperty('--terra','#C45C2A');
+    root.style.setProperty('--terra-light','#F5D5C3');
+    root.style.setProperty('--terra-dark','#8B3A12');
+    root.style.setProperty('--yellow','#D4920A');
+    root.style.setProperty('--yellow-light','#FBF0CB');
+    root.style.setProperty('--prep-bg','#FBF0CB');
+    root.style.setProperty('--prep-border','#D4920A');
+    root.style.setProperty('--prep-label','#8A5A00');
+    root.style.setProperty('--prep-text','#4A2E00');
+    document.body.classList.remove('hc');
+  }
+  // Easy language — larger line height, more word spacing
+  document.body.style.lineHeight=S.easy?'2.0':'';
+  document.body.style.letterSpacing=S.easy?'0.01em':'';
+  document.body.style.wordSpacing=S.easy?'0.06em':'';
+  // Font size
+  document.getElementById('app').style.fontSize=(S.font/100*15)+'px';
+  document.getElementById('fsVal').textContent=S.font+'%';
+  // TTS
+  const ttsBtn=document.getElementById('ttsBtn');
+  if(ttsBtn)ttsBtn.classList.toggle('on',S.tts);
+  const ttsBar=document.getElementById('ttsBar');
+  if(ttsBar)ttsBar.style.display=S.tts?'flex':'none';
+  // Toggles
+  ['tglTTS','tglContrast','tglEasy'].forEach((id,i)=>{
+    const el=document.getElementById(id);
+    if(el)el.classList.toggle('on',[S.tts,S.contrast,S.easy][i]);
+  });
+  // Back button
+  const bb=document.getElementById('backBtn');
+  if(bb)bb.style.display=(detailOpen||instDetailOpen)?'flex':'none';
+}
+
+function renderSettings(){
+  // Lang grid
+  const grid=document.getElementById('langGrid');
+  if(grid){
+    grid.innerHTML=Object.entries(TR).map(([code,L])=>
+      `<button class="lang-btn${S.lang===code?' active':''}" onclick="setLang('${code}')">
+        <span class="flag">${L.flag}</span>${L.name}
+      </button>`
+    ).join('');
+  }
+}
+
+function applyTranslations(){
+  const ids={
+    'topTitle':'topTitle','fl-inst':'inst','fl-date':'date','fl-time':'time',
+    'fl-place':'place','fl-contact':'contact','fl-prep':'prep',
+    'fl-notes':'notes','fl-docs':'docs','fl-docsnote':'docsnote',
+    'saveBtn':'save','nl-appts':'navAppts','nl-new':'navNew',
+    'nl-info':'navInfo','nl-settings':'navSettings',
+    'ttsBarText':'ttsHint','sl-fs':'fsLabel','sl-tts':'ttsLabel',
+    'sl-contrast':'contrastLabel','sl-easy':'easyLabel',
+    'sl-privacy':'privacyLabel','sl-data':'dataLabel',
+    'sl-clear':'clearLabel','sl-lang':'langLabel','sl-access':'accessLabel',
+    'clearBtn':'clearLabel'
+  };
+  for(const[id,key]of Object.entries(ids)){
+    const el=document.getElementById(id);
+    if(el){
+      if(id==='saveBtn')el.textContent=t('save');
+      else if(id==='clearBtn'){const span=el.querySelector('span');if(span)span.textContent=t('clearLabel');}
+      else el.textContent=t(key);
+    }
+  }
+  document.documentElement.lang=S.lang;
+}
+
+function applyAll(){
+  applyTranslations();
+  renderSettings();
+  applyUI();
+  if(currentPage==='appts')renderAppts();
+  if(currentPage==='info')renderInsts();
+}
+
+/* ---- SERVICE WORKER ---- */
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+    // Inline SW as blob for single-file deployment
+    const swCode=`
+const C='termino-v2';
+self.addEventListener('install',e=>{self.skipWaiting();});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==C).map(n=>caches.delete(n)))));self.clients.claim();});
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(res=>{if(res&&res.status===200){const cl=res.clone();caches.open(C).then(c=>c.put(e.request,cl));}return res;})));});`;
+    const blob=new Blob([swCode],{type:'application/javascript'});
+    const url=URL.createObjectURL(blob);
+    navigator.serviceWorker.register(url).catch(()=>{});
+  });
+}
+
+/* ---- INIT ---- */
+load();
+applyAll();
+showPage('appts');
+</script>
+</body>
+</html>
